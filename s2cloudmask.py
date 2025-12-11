@@ -23,7 +23,7 @@
 """
 
 import qgis
-from qgis.PyQt.QtCore import QSettings, QTranslator, QCoreApplication, Qt, QDate, QTimer, QT_VERSION_STR
+from qgis.PyQt.QtCore import QSettings, QTranslator, QCoreApplication, Qt, QDate, QTimer, QT_VERSION_STR, QStandardPaths
 from qgis.PyQt.QtGui import QIcon, QTextCharFormat, QColor, QFont
 from qgis.PyQt.QtWidgets import QAction, QMessageBox, QDialog, QVBoxLayout, QTableWidget, QTableWidgetItem, QPushButton, QHeaderView, QLabel, QProgressBar, QApplication
 from qgis.core import (QgsCoordinateReferenceSystem, QgsCoordinateTransform, QgsProject, QgsRasterLayer, QgsProcessingFeedback, QgsMessageLog, Qgis)
@@ -76,7 +76,9 @@ except ImportError:
     S2CLOUDLESS_AVAILABLE = False
     QgsMessageLog.logMessage("s2cloudless not available", "s2CloudMask", Qgis.Warning)
 
-documents_folder = os.path.join(os.environ['USERPROFILE'], 'Documents')
+documents_folder = QStandardPaths.writableLocation(QStandardPaths.DocumentsLocation)
+if not documents_folder:
+    documents_folder = str(Path.home() / "Documents")
 
 class DownloadProgressDialog(QDialog):
     def __init__(self, parent=None):
